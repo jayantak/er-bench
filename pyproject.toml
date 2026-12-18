@@ -1,0 +1,41 @@
+[project]
+name = "erbench"
+version = "0.1.0.dev0"
+description = "An open, reproducible entity resolution benchmark: classic matchers, Splink and LLM judges compared on accuracy and speed."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Jayanta Kurumathur" }]
+requires-python = ">=3.11"
+dependencies = [
+    "pandas>=2.2",
+    "numpy>=1.26",
+    "scikit-learn>=1.5",
+    "rapidfuzz>=3.9",
+    "jellyfish>=1.0",
+    "recordlinkage>=0.16",
+    "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+splink = ["splink>=5.0", "duckdb>=1.1"]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+erbench = "erbench.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/erbench"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

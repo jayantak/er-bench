@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+# Downloaded source data is never committed; `erbench fetch` re-downloads and verifies it.
+data/
