@@ -1,6 +1,6 @@
 # Roadmap
 
-## Status (2026-12-18)
+## Status (2026-12-24)
 
 Working end to end on three datasets and five methods:
 
@@ -18,21 +18,26 @@ Built but not run yet:
 
 ## Next steps, in order
 
-1. **Run the LLM hybrid** on all three datasets: set `ANTHROPIC_API_KEY`,
-   `ERBENCH_LLM_MODEL` and the two price variables, run
-   `erbench run -m splink splink+llm`, and commit `results/llm-cache/` so reruns are
-   free. Add a dollars-per-10k-records column to the report from the recorded usage.
-2. **Leipzig datasets**: run `erbench fetch dblp_acm abt_buy`, pin the printed SHA-256
-   hashes in `datasets/leipzig.py`, check record counts against the paper, then run.
-   Abt-Buy is the hard one (product text), which is where TF-IDF and the LLM should
-   separate from the rest.
-3. **Embeddings**: a sentence-embedding bi-encoder (cosine on whole records) and a
-   cross-encoder re-ranker as two more methods, run on CPU, with model and version
-   recorded in the results.
-4. **WDC Products** (Web Data Commons product matching) as a larger, harder product
-   dataset, if its license allows a download script.
-5. **v0.1 release**: tag, write a short post on the findings (cost per point of F1, where
-   each method fails), link it from the README.
+1. **`erbench faults`**: break one comparator at a time (empty it, make it constant, swap
+   two columns) and report the F1 change twice: once with the method trained again on the
+   broken data, and once with the clean model kept. The question is whether retraining
+   hides a dead comparator. Include a check for empty or constant output.
+2. **v0.1 release**: tag, write a short post on the fault results, link it from the README.
+3. **Alarms without labels**: tell a broken comparator from a real change in the data, for
+   a model that is already in production. Start with a stored baseline for each
+   comparator's output, and report detections next to false alarms on harmless changes.
+
+## Later
+
+- **LLM hybrid**: `splink+llm` cannot run on `baseball` with its default settings. The
+  unsure band holds more pairs than `ERBENCH_LLM_MAX_PAIRS` allows, and few of them are
+  true matches. Choose the band on dev first, then set `ANTHROPIC_API_KEY`,
+  `ERBENCH_LLM_MODEL` and the two price variables, and commit `results/llm-cache/`.
+- **Leipzig datasets**: run `erbench fetch dblp_acm abt_buy`, pin the printed SHA-256
+  hashes in `datasets/leipzig.py`, check record counts against the paper, then run.
+- **Embeddings**: a sentence-embedding bi-encoder and a cross-encoder re-ranker, run on
+  CPU, with model and version recorded in the results.
+- **WDC Products**, if its license allows a download script.
 
 ## Ideas
 
