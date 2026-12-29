@@ -68,8 +68,10 @@ SHA-256 hashes.
 
 1. **Load** a dataset into one table of records with a hidden entity id, a list of typed
    fields (name, text, code, date, year) and blocking keys.
-2. **Split** entities, not pairs: a hash of each true entity puts it in dev (30%) or test
-   (70%), so no person appears on both sides.
+2. **Split** by entity: a hash of each true entity id puts it in dev (30%) or test (70%),
+   so all records of one person share a side. A candidate pair counts toward the side of
+   its first record. Its second record can be on the other side, but such a pair is always
+   a non-match, because both records of a true pair belong to one entity.
 3. **Block** once per dataset: candidate pairs are the union of records sharing any
    blocking key (for example soundex of surname plus year of birth). Pair completeness
    caps every method's recall, so it is reported.
